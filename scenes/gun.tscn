@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://blqeaonsyhqy4"]
+
+[ext_resource type="Script" uid="uid://xqvhlwtk4pb3" path="res://scripts/gun.gd" id="1_og67c"]
+[ext_resource type="Texture2D" uid="uid://cshcreb8lnrob" path="res://sprite/gun.png" id="2_gp1hk"]
+[ext_resource type="AudioStream" uid="uid://l33xlx4kb4p4" path="res://audio/laserShoot.wav" id="3_gp1hk"]
+
+[node name="Gun" type="Node2D" unique_id=1556406854]
+script = ExtResource("1_og67c")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=249782279]
+texture_filter = 1
+position = Vector2(12, -13)
+texture = ExtResource("2_gp1hk")
+
+[node name="Marker2D" type="Marker2D" parent="Sprite2D" unique_id=1804393493]
+
+[node name="shootSound" type="AudioStreamPlayer" parent="." unique_id=612284913]
+stream = ExtResource("3_gp1hk")
+volume_db = -5.0

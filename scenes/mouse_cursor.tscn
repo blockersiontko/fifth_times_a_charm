@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b0r24vhlmacaw"]
+
+[ext_resource type="Script" uid="uid://b2u4p3nrnxdwy" path="res://scripts/mouse_cursor.gd" id="1_pqld0"]
+
+[node name="mouse_cursor" type="Node" unique_id=1321880026]
+script = ExtResource("1_pqld0")

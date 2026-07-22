@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://1y5qf33w043y"]
+
+[ext_resource type="PackedScene" uid="uid://dqeeh7q23r063" path="res://scenes/player.tscn" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://b0r24vhlmacaw" path="res://scenes/mouse_cursor.tscn" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://c420q6aqtr41r" path="res://scenes/ammo.tscn" id="3_sugp2"]
+
+[node name="Main" type="Node2D" unique_id=232301092]
+
+[node name="Player" parent="." unique_id=1945904878 instance=ExtResource("1_0wfyh")]
+position = Vector2(42.999996, 47.999996)
+
+[node name="MouseCursor" parent="." unique_id=475506978 instance=ExtResource("2_sugp2")]
+
+[node name="CL_UI" type="CanvasLayer" parent="." unique_id=1640692865]
+
+[node name="UI" type="Control" parent="CL_UI" unique_id=493446843]
+layout_mode = 3
+anchor_left = 0.892
+anchor_top = 0.9
+anchor_right = 0.892
+anchor_bottom = 0.9
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Ammo" parent="CL_UI/UI" unique_id=643420991 instance=ExtResource("3_sugp2")]
+layout_mode = 0
