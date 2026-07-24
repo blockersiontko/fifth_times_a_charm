@@ -2,6 +2,14 @@ extends CharacterBody2D
 
 @onready var death_particles: GPUParticles2D = $DeathParticles
 @onready var hit_sound: AudioStreamPlayer2D = $HitSound
+@export var run_speed: float = 175.0
+@export var knockback_force := 1400.0
+
+var can_chase := true
+
+var knockback_velocity := Vector2.ZERO
+
+var player: CharacterBody2D
 
 var hit_sounds = [
 	preload("res://audio/hitHurt.wav"),
@@ -11,6 +19,23 @@ var hit_sounds = [
 ]
 
 var health = 1
+var damage = 1
+
+func knockback(direction: Vector2):
+	knockback_velocity = direction.normalized() * knockback_force
+
+func _ready():
+	player = get_tree().get_first_node_in_group("player")
+
+func _physics_process(delta: float) -> void:
+	if can_chase and is_instance_valid(player):
+		var move_direction = global_position.direction_to(player.global_position)
+		velocity = move_direction * run_speed
+	else:
+		velocity = Vector2.ZERO
+		
+	move_and_slide()
+
 func take_damage(amount):
 	
 	hit_sound.stream = hit_sounds.pick_random()
@@ -31,3 +56,11 @@ func die():
 	
 	await hit_sound.finished
 	queue_free()
+
+func _on_hurtbox_body_entered(body):
+	if body is Player:
+		body.take_damage(damage)
+
+func stop_chasing():
+	can_chase = false
+	velocity = Vector2.ZERO

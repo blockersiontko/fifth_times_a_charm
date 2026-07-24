@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
+@export var speed := 1700
 @onready var camera = get_tree().current_scene.get_node("Player/Camera2D")
 
-@export var speed : int = 1700
 var direction: Vector2 = Vector2.ZERO
 var despawn_time = 1
 

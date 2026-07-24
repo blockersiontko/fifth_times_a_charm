@@ -3,6 +3,7 @@ extends Node2D
 var ammo_state := 1
 const MAX_STATE := 6
 
+@onready var player: Player = $".."
 @onready var camera = $"../Camera2D"
 @onready var marker_2d: Marker2D = $Sprite2D/Marker2D
 @onready var ui_anim = get_tree().current_scene.get_node("CL_UI/UI/Ammo/AnimatedSprite2D")
@@ -38,5 +39,7 @@ func shoot() -> void:
 	
 	var dir = get_global_mouse_position() - marker_2d.global_position
 	bullet_shot.set_direction(dir)
+	
+	bullet_shot.speed = player.bullet_speed
 	
 	get_tree().current_scene.add_child(bullet_shot)

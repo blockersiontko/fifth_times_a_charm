@@ -25,6 +25,7 @@ window/custom_image="uid://dc0waodl7kptv"
 [global_group]
 
 enemies=""
+player=""
 
 [input]
 

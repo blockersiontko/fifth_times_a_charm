@@ -65,16 +65,10 @@ scale = Vector2(1.7225, 1.4475001)
 texture = ExtResource("5_tbgi4")
 
 [node name="Enemy" parent="." unique_id=1118593093 instance=ExtResource("6_tefeu")]
-position = Vector2(954, 281)
+position = Vector2(1374, 264)
 
 [node name="Enemy2" parent="." unique_id=164195541 instance=ExtResource("6_tefeu")]
-position = Vector2(564, 58)
+position = Vector2(552, -250)
 
 [node name="Enemy3" parent="." unique_id=1771785504 instance=ExtResource("6_tefeu")]
-position = Vector2(165, 284)
-
-[node name="Enemy4" parent="." unique_id=245813296 instance=ExtResource("6_tefeu")]
-position = Vector2(603, 591)
-
-[node name="Enemy5" parent="." unique_id=1100162484 instance=ExtResource("6_tefeu")]
-position = Vector2(336, 588)
+position = Vector2(-338, 302)

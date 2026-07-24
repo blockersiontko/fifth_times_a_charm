@@ -60,3 +60,11 @@ use_fixed_seed = true
 seed = 470634036
 fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_g4v7s")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=344326359]
+collision_layer = 8
+collision_mask = 2
+
+[node name="hitbox" type="CollisionShape2D" parent="Hitbox" unique_id=1944267605]
+position = Vector2(-8, 2)
+shape = SubResource("CircleShape2D_57qmd")
