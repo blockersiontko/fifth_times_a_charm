@@ -1,6 +1,12 @@
 extends Node2D
 
+var ammo_state := 1
+const MAX_STATE := 6
+
+@onready var camera = $"../Camera2D"
 @onready var marker_2d: Marker2D = $Sprite2D/Marker2D
+@onready var ui_anim = get_tree().current_scene.get_node("CL_UI/UI/Ammo/AnimatedSprite2D")
+
 const BULLET = preload("res://scenes/bullet_shot.tscn")
 
 func _process(delta: float) -> void:
@@ -12,15 +18,21 @@ func _process(delta: float) -> void:
 	else:
 		scale.y = 0.5
 		
-	if Input.is_action_just_pressed("shoot"):
+	if Input.is_action_just_pressed("shoot") and ammo_state < MAX_STATE:
 		$shootSound.pitch_scale = randf_range(0.7, 1)
 		$shootSound.play()
 		shoot()
 		
-		await $shootSound.finished
-		$shootSound.pitch_scale = 1.0
+		$"../Camera2D".add_trauma(0.10)
 
 func shoot() -> void:
+	ammo_state += 1
+	
+	if ammo_state > MAX_STATE:
+		ammo_state = MAX_STATE
+	
+	ui_anim.play("State" + str(ammo_state))
+	
 	var bullet_shot = BULLET.instantiate()
 	bullet_shot.global_position = marker_2d.global_position
 	

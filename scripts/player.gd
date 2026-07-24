@@ -3,8 +3,8 @@ extends CharacterBody2D
 var can_dash = true
 var is_dashing = false
 
-@export var speed := 400.0
-@export var dash_speed := 900.0
+@export var speed := 600.0
+@export var dash_speed := 1200.0
 @export var acceleration := 2000.0
 @export var friction := 2500.0
 @export var dash_time := 0.15

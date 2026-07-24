@@ -6,15 +6,25 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
 size = Vector2(8, 3)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(8, 3)
+
 [node name="BulletShot" type="CharacterBody2D" unique_id=1409234931]
+scale = Vector2(3, 3)
 collision_layer = 2
 collision_mask = 8
 script = ExtResource("1_3f7kw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=873808622]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_57qmd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=419489922]
 texture_filter = 1
 texture = ExtResource("1_6e3ps")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=873808622]
+[node name="Area2D" type="Area2D" parent="." unique_id=615432027]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=711000471]
 position = Vector2(0, 0.5)
-shape = SubResource("RectangleShape2D_57qmd")
+shape = SubResource("RectangleShape2D_g4v7s")

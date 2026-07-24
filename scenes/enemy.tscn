@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://d31nwv0ypwc0t"]
+
+[ext_resource type="Texture2D" uid="uid://4i7a1v4hu3fg" path="res://sprite/enemyexmpl.png" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://mm46xg5m8lh3" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="AudioStream" uid="uid://qgtvq0qjvn0g" path="res://audio/hitHurt(1).wav" id="3_4ra3w"]
+[ext_resource type="Texture2D" uid="uid://cqbt3jv8o680k" path="res://sprite/deathparticledevil.png" id="4_5uy6h"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_7p1mj")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_57qmd"]
+radius = 22.022715
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g4v7s"]
+lifetime_randomness = 0.3
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0, -1, 0)
+emission_shape = 2
+emission_sphere_radius = 5.15
+direction = Vector3(0, -1, 0)
+spread = 100.0
+initial_velocity_min = 150.0
+initial_velocity_max = 373.5
+gravity = Vector3(0, 600, 0)
+scale_min = 0.39999998
+scale_max = 0.7
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1118593093 groups=["enemies"]]
+collision_layer = 10
+collision_mask = 8
+script = ExtResource("1_md0e3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1909126431]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1919127012]
+position = Vector2(-8, 2)
+shape = SubResource("CircleShape2D_57qmd")
+
+[node name="HitSound" type="AudioStreamPlayer2D" parent="." unique_id=837516775]
+stream = ExtResource("3_4ra3w")
+
+[node name="DeathParticles" type="GPUParticles2D" parent="." unique_id=968200434]
+rotation = 0.34906584
+emitting = false
+amount = 50
+texture = ExtResource("4_5uy6h")
+lifetime = 0.6
+one_shot = true
+use_fixed_seed = true
+seed = 470634036
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_g4v7s")
