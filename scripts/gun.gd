@@ -6,6 +6,7 @@ const MAX_STATE := 6
 @onready var player: Player = $".."
 @onready var camera = $"../Camera2D"
 @onready var marker_2d: Marker2D = $Sprite2D/Marker2D
+@onready var ui = get_tree().current_scene.get_node("CL_UI/UI")
 @onready var ui_anim = get_tree().current_scene.get_node("CL_UI/UI/Ammo/AnimatedSprite2D")
 
 const BULLET = preload("res://scenes/bullet_shot.tscn")
@@ -28,6 +29,7 @@ func _process(delta: float) -> void:
 
 func shoot() -> void:
 	ammo_state += 1
+	ui.update_ammo(ammo_state)
 	
 	if ammo_state > MAX_STATE:
 		ammo_state = MAX_STATE

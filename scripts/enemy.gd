@@ -28,12 +28,19 @@ func _ready():
 	player = get_tree().get_first_node_in_group("player")
 
 func _physics_process(delta: float) -> void:
+	var movement_velocity = Vector2.ZERO
+
 	if can_chase and is_instance_valid(player):
 		var move_direction = global_position.direction_to(player.global_position)
-		velocity = move_direction * run_speed
-	else:
-		velocity = Vector2.ZERO
-		
+		movement_velocity = move_direction * run_speed
+
+	velocity = movement_velocity + knockback_velocity
+
+	knockback_velocity = knockback_velocity.move_toward(
+		Vector2.ZERO,
+		2000 * delta
+	)
+
 	move_and_slide()
 
 func take_damage(amount):

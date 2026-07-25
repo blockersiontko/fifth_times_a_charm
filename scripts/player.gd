@@ -4,8 +4,17 @@ extends CharacterBody2D
 var can_dash = true
 var is_dashing = false
 
+@onready var sprite = $AnimatedSprite2D
 @onready var damaged_sound: AudioStreamPlayer = $DamagedSound
 @onready var camera = get_tree().current_scene.get_node("Player/Camera2D")
+
+var bob_tween: Tween
+var was_idle := false
+
+@export var bob_amount := 7.0
+@export var bob_duration := 0.6
+@export var sway_amount := 3.0
+@export var sway_duration := 0.25
 
 var damaged_sounds = [
 	preload("res://audio/hitHurt(4).wav"),
@@ -45,6 +54,17 @@ func _physics_process(delta):
 		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
 
 	move_and_slide()
+	
+	var is_idle = velocity.length() < 10.0 and not is_dashing
+	
+	if is_idle != was_idle:
+		was_idle = is_idle
+		if is_idle:
+			stop_walk_sway()
+			start_bob()
+		else:
+			stop_bob()
+			start_walk_sway()
 
 func dash(direction):
 	can_dash = false
@@ -94,6 +114,7 @@ func take_damage(amount: int):
 
 func _ready():
 	hurtbox.body_entered.connect(_on_hurtbox_body_entered)
+	start_bob()
 
 func _on_hurtbox_body_entered(body):
 	if body.is_in_group("enemies"):
@@ -113,3 +134,42 @@ func die():
 	
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		enemy.stop_chasing()
+
+func start_bob():
+	if bob_tween:
+		bob_tween.kill()
+	sprite.position.y = 0
+	bob_tween = create_tween()
+	bob_tween.set_loops()
+	bob_tween.set_trans(Tween.TRANS_SINE)
+	bob_tween.set_ease(Tween.EASE_IN_OUT)
+	bob_tween.tween_property(sprite, "position:y", -(bob_amount*0.5), bob_duration)
+	bob_tween.tween_property(sprite, "position:y", 0.0, bob_duration)
+
+func stop_bob():
+	if bob_tween:
+		bob_tween.kill()
+	var reset_tween = create_tween()
+	reset_tween.set_trans(Tween.TRANS_SINE)
+	reset_tween.set_ease(Tween.EASE_OUT)
+	reset_tween.tween_property(sprite, "position:y", 0.0, 0.15)
+
+func start_walk_sway():
+	if bob_tween:
+		bob_tween.kill()
+	sprite.position.x = 0
+	bob_tween = create_tween()
+	bob_tween.set_loops()
+	bob_tween.set_trans(Tween.TRANS_SINE)
+	bob_tween.set_ease(Tween.EASE_IN_OUT)
+	bob_tween.tween_property(sprite, "position:x", -sway_amount, sway_duration)
+	bob_tween.tween_property(sprite, "position:x", sway_amount, sway_duration * 2)
+	bob_tween.tween_property(sprite, "position:x", 0.0, sway_duration)
+
+func stop_walk_sway():
+	if bob_tween:
+		bob_tween.kill()
+	var reset_tween = create_tween()
+	reset_tween.set_trans(Tween.TRANS_SINE)
+	reset_tween.set_ease(Tween.EASE_OUT)
+	reset_tween.tween_property(sprite, "position:x", 0.0, 0.15)

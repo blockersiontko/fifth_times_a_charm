@@ -7,20 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://dxc2lwnwckwv4" path="res://sprite/ammobox5.png" id="5_y7g7q"]
 [ext_resource type="Texture2D" uid="uid://be61pmrhy5ggd" path="res://sprite/ammobox6.png" id="6_03e5p"]
 
-[sub_resource type="GDScript" id="GDScript_w1sof"]
-script/source = "extends Control
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
 "frames": [{
@@ -76,7 +62,6 @@ animations = [{
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
-script = SubResource("GDScript_w1sof")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1801568100]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
