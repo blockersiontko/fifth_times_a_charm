@@ -4,6 +4,7 @@ extends CharacterBody2D
 var can_dash = true
 var is_dashing = false
 
+@onready var dash_particles: GPUParticles2D = $DashParticles
 @onready var sprite = $AnimatedSprite2D
 @onready var damaged_sound: AudioStreamPlayer = $DamagedSound
 @onready var camera = get_tree().current_scene.get_node("Player/Camera2D")
@@ -70,7 +71,14 @@ func dash(direction):
 	can_dash = false
 	is_dashing = true
 	
-	velocity = direction.normalized() * dash_speed
+	var dash_direction = direction.normalized()
+	
+	dash_particles.global_position = global_position + Vector2(0, 16)
+	dash_particles.rotation = dash_direction.angle() + PI
+	dash_particles.restart()
+	dash_particles.emitting = true
+	
+	velocity = dash_direction * dash_speed
 	
 	await get_tree().create_timer(dash_time).timeout
 	
