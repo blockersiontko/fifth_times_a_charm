@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+@onready var gun = get_tree().current_scene.get_node("Player/Gun")
+
 signal upgrade_chosen(type: String)
 
 var available_upgrades = [
@@ -16,6 +18,8 @@ var available_upgrades = [
 @onready var buttons = [$Control/HBoxContainer/OptionButton, $Control/HBoxContainer/OptionButton2]
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 	hide()
 
 func show_upgrade_options() -> void:
@@ -34,5 +38,9 @@ func show_upgrade_options() -> void:
 
 func _on_upgrade_selected(type: String) -> void:
 	upgrade_chosen.emit(type)
-	get_tree().paused = false
+	
+	gun.ignore_next_shot = true
+	
 	hide()
+	
+	get_tree().paused = false

@@ -11,6 +11,7 @@ var animation_state := 0
 
 enum AnimState { IDLE, DASH, DAMAGE_TAKEN, SHOT }
 
+@onready var restart_menu = get_tree().current_scene.get_node("Restart")
 @onready var dash_particles: GPUParticles2D = $DashParticles
 @onready var sprite = $AnimatedSprite2D
 @onready var damaged_sound: AudioStreamPlayer = $DamagedSound
@@ -144,11 +145,11 @@ func dash(direction):
 func upgrade(type: String):
 	match type:
 		"bullet_speed":
-			bullet_speed += 100
+			bullet_speed += 150
 		"speed":
 			speed += 50
 		"damage":
-			damage *= 1.1
+			damage += 1.1
 		"dash_speed":
 			dash_speed += 100
 		"acceleration":
@@ -185,6 +186,7 @@ func take_damage(amount: int):
 func _ready():
 	hurtbox.body_entered.connect(_on_hurtbox_body_entered)
 	start_bob()
+	restart_menu.hide()
 
 func _on_hurtbox_body_entered(body):
 	if body.is_in_group("enemies"):
@@ -211,6 +213,9 @@ func die():
 		enemy.stop_chasing()
 	
 	died.emit()
+	
+	restart_menu.show_score()
+	restart_menu.show()
 	
 	game_over.stream = game_over_sounds[0]
 	game_over.play()

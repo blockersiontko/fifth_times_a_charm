@@ -1,6 +1,7 @@
 extends Node
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 	
 	var html_color = "#f5cac3"

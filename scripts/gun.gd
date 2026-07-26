@@ -1,5 +1,8 @@
 extends Node2D
 
+var ignore_next_shot := false
+var was_paused := false
+
 var reload_id := 0
 var ammo_state := 1
 const MAX_STATE := 6
@@ -31,8 +34,25 @@ var countdown_sounds = [
 const BULLET = preload("res://scenes/bullet_shot.tscn")
 
 func _process(delta: float) -> void:
+	
+	if ignore_next_shot:
+		if !Input.is_action_pressed("shoot"):
+				ignore_next_shot = false
+		return
+		
+	if get_tree().paused:
+		was_paused = true
+		return
+	
+	if was_paused:
+		if Input.is_action_pressed("shoot"):
+			return
+		else:
+			was_paused = false
+			
 	if player.is_dead:
 		return
+		
 	look_at(get_global_mouse_position())
 	
 	rotation_degrees = wrap(rotation_degrees, 0, 360)
@@ -73,6 +93,7 @@ func shoot() -> void:
 	
 	var bullet_shot = BULLET.instantiate()
 	bullet_shot.global_position = marker_2d.global_position
+	bullet_shot.damage = player.damage
 	
 	var dir = get_global_mouse_position() - marker_2d.global_position
 	bullet_shot.set_direction(dir)
@@ -91,7 +112,7 @@ func start_reload() -> void:
 	var current_id = reload_id
 	ammo_label.text = "Reloading..."
 	
-	await get_tree().create_timer(reload_time).timeout
+	await get_tree().create_timer(reload_time, false).timeout
 	
 	if current_id != reload_id:
 		return
