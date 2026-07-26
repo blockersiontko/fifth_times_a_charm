@@ -28,4 +28,7 @@ func _ready() -> void:
 
 func _process(delta) -> void:
 	if Input.is_action_just_pressed("menu"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		if Input.mouse_mode == Input.MOUSE_MODE_CONFINED:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_CONFINED

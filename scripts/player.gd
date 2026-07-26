@@ -1,12 +1,21 @@
 class_name Player
 extends CharacterBody2D
 
-var can_dash = true
-var is_dashing = false
+signal died
+
+var can_dash := true
+var is_dashing := false
+var is_dead := false
+
+var animation_state := 0
+
+enum AnimState { IDLE, DASH, DAMAGE_TAKEN, SHOT }
 
 @onready var dash_particles: GPUParticles2D = $DashParticles
 @onready var sprite = $AnimatedSprite2D
 @onready var damaged_sound: AudioStreamPlayer = $DamagedSound
+@onready var dash_sound: AudioStreamPlayer = $DashSound
+@onready var game_over: AudioStreamPlayer = $GameOver
 @onready var camera = get_tree().current_scene.get_node("Player/Camera2D")
 
 var bob_tween: Tween
@@ -27,6 +36,19 @@ var damaged_sounds = [
 	preload("res://audio/hitHurt(10).wav")
 ]
 
+var dash_sounds = [
+	preload("res://audio/jump(1).wav"),
+	preload("res://audio/jump(2).wav"),
+	preload("res://audio/jump(3).wav"),
+	preload("res://audio/jump(4).wav"),
+	preload("res://audio/jump(5).wav")
+]
+
+var game_over_sounds = [
+	preload("res://audio/159408__noirenex__life-lost-game-over.wav"),
+	preload("res://audio/game_over.wav")
+]
+
 @onready var hurtbox = $HurtBox
 
 @export var hp := 3
@@ -40,7 +62,26 @@ var damaged_sounds = [
 @export var dash_time := 0.15
 @export var dash_cooldown := 3
 
+func set_animation_state(new_state: AnimState) -> void:
+	if is_dead:
+		return
+	
+	animation_state = new_state
+	
+	match new_state:
+		AnimState.IDLE:
+			sprite.play("Idle")
+		AnimState.DASH:
+			sprite.play("Dash")
+		AnimState.DAMAGE_TAKEN:
+			sprite.play("DamageTaken")
+		AnimState.SHOT:
+			sprite.play("Shot")
+
 func _physics_process(delta):
+	if is_dead:
+		return
+	
 	var input = Vector2(
 		Input.get_axis("left", "right"),
 		Input.get_axis("up", "down")
@@ -68,6 +109,15 @@ func _physics_process(delta):
 			start_walk_sway()
 
 func dash(direction):
+	if is_dead:
+		return
+	
+	dash_sound.stream = dash_sounds.pick_random()
+	dash_sound.pitch_scale = randf_range(0.5, 1.5)
+	dash_sound.volume_db = randf_range(-3, 1)
+	
+	dash_sound.play()
+	
 	can_dash = false
 	is_dashing = true
 	
@@ -78,9 +128,13 @@ func dash(direction):
 	dash_particles.restart()
 	dash_particles.emitting = true
 	
+	set_animation_state(AnimState.DASH)
+	
 	velocity = dash_direction * dash_speed
 	
 	await get_tree().create_timer(dash_time).timeout
+	
+	set_animation_state(AnimState.IDLE)
 	
 	is_dashing = false
 	
@@ -102,11 +156,17 @@ func upgrade(type: String):
 		"friction":
 			friction += 50
 		"dash_time":
-			dash_time += 0.05
+			dash_time += 0.1
 		"dash_cooldown":
 			dash_cooldown -= 0.1
 
 func take_damage(amount: int):
+	
+	if is_dead:
+		return
+	
+	set_animation_state(AnimState.DAMAGE_TAKEN)
+	
 	hp -= amount
 	
 	damaged_sound.stream = damaged_sounds.pick_random()
@@ -114,6 +174,8 @@ func take_damage(amount: int):
 	damaged_sound.volume_db = randf_range(-3, 1)
 	
 	damaged_sound.play()
+	await damaged_sound.finished
+	set_animation_state(AnimState.IDLE)
 	
 	camera.add_trauma(0.5)
 	
@@ -132,6 +194,11 @@ func _on_hurtbox_body_entered(body):
 		body.knockback(push_direction)
 
 func die():
+	if is_dead:
+		return
+	
+	is_dead = true
+	
 	hide()
 
 	set_process(false)
@@ -142,8 +209,18 @@ func die():
 	
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		enemy.stop_chasing()
+	
+	died.emit()
+	
+	game_over.stream = game_over_sounds[0]
+	game_over.play()
+	await game_over.finished
+	game_over.stream = game_over_sounds[1]
+	game_over.play()
 
 func start_bob():
+	if is_dead:
+		return
 	if bob_tween:
 		bob_tween.kill()
 	sprite.position.y = 0
@@ -155,6 +232,8 @@ func start_bob():
 	bob_tween.tween_property(sprite, "position:y", 0.0, bob_duration)
 
 func stop_bob():
+	if is_dead:
+		return
 	if bob_tween:
 		bob_tween.kill()
 	var reset_tween = create_tween()
@@ -163,6 +242,8 @@ func stop_bob():
 	reset_tween.tween_property(sprite, "position:y", 0.0, 0.15)
 
 func start_walk_sway():
+	if is_dead:
+		return
 	if bob_tween:
 		bob_tween.kill()
 	sprite.position.x = 0
@@ -175,6 +256,8 @@ func start_walk_sway():
 	bob_tween.tween_property(sprite, "position:x", 0.0, sway_duration)
 
 func stop_walk_sway():
+	if is_dead:
+		return
 	if bob_tween:
 		bob_tween.kill()
 	var reset_tween = create_tween()

@@ -17,3 +17,5 @@ texture = ExtResource("2_gp1hk")
 [node name="shootSound" type="AudioStreamPlayer" parent="." unique_id=612284913]
 stream = ExtResource("3_gp1hk")
 volume_db = -5.0
+
+[node name="ammoLeft" type="AudioStreamPlayer" parent="." unique_id=1914318627]

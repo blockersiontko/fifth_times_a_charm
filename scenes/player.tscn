@@ -102,3 +102,7 @@ one_shot = true
 randomness = 0.4
 fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_y4r1p")
+
+[node name="DashSound" type="AudioStreamPlayer" parent="." unique_id=1808180641]
+
+[node name="GameOver" type="AudioStreamPlayer" parent="." unique_id=913027759]
