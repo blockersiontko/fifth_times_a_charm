@@ -10,6 +10,7 @@
 [ext_resource type="FontFile" uid="uid://kmum8nymoee5" path="res://fonts/SaH1Outline.ttf" id="6_choun"]
 [ext_resource type="FontFile" uid="uid://bqpbyq643bdar" path="res://fonts/PIXY.ttf" id="8_eb6dy"]
 [ext_resource type="Script" uid="uid://bqbehsjpgksv3" path="res://scripts/score_count.gd" id="8_ya4ey"]
+[ext_resource type="Script" uid="uid://cbnr04muqtc8" path="res://scripts/mutemusic.gd" id="9_a8y0u"]
 [ext_resource type="PackedScene" uid="uid://35vnti31oxcb" path="res://scenes/restart.tscn" id="12_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://cvsj7hl8knu5j" path="res://scenes/paused_cl.tscn" id="13_a8y0u"]
 [ext_resource type="PackedScene" uid="uid://bh06iw0uipe0l" path="res://scenes/upgrade_screen.tscn" id="13_trceg"]
@@ -65,6 +66,16 @@ theme_override_fonts/font = ExtResource("8_eb6dy")
 theme_override_font_sizes/font_size = 20
 text = "Score: 0"
 script = ExtResource("8_ya4ey")
+
+[node name="Button" type="Button" parent="CL_UI" unique_id=500792714]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -8.0
+offset_bottom = 8.0
+grow_horizontal = 0
+text = "🔊"
+script = ExtResource("9_a8y0u")
 
 [node name="LavaTop" parent="." unique_id=1308367988 instance=ExtResource("4_jyhfs")]
 z_index = -5
