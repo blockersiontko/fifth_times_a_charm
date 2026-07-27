@@ -128,10 +128,36 @@ git clone https://github.com/blockersiontko/fifth_times_a_charm.git
 
 ---
 
+## 📦 Repository Contents
+
+Besides the game itself, this repository also includes:
+
+- 🎼 **FamiStudio project files** (`.fms`) - source files for the game's chiptune soundtrack, in case you want to tinker with the music or see how the tracks were made!
+- 🗑️ **Unused assets** - sprites, sounds, and other bits that didn't make the final cut but were important part of the development process!
+
+Feel free to poke around if you're curious about the behind-the-scenes stuff! 🔍
+
+---
+
+## 🗂️ Assets Used
+
+
+| Asset | Made By |
+|---|---|
+| 📢 Countdown Voice | Jenni Nexus |
+| 📢 Game Over Sound | Noirenex |
+| 📢 Game Over Voice | Dersuperanton |
+| 💭 Countdown Font (SaH1Outline.ttf) | Seva |
+| 💭 Score Font (PIXY.ttf) | 2DFUNS Studio |
+| 🧸 Everything else | Me (it was hard i swear) |
+
+---
+
 ## 📝 License
 
-🪪 MIT License
+🪪 **MIT License**
 
 ---
 
 <p align="center">Made with 💙 and way too little sleep for GMTK Game Jam 2026</p>
+<p align="center"><sub>💗 Special thanks to Fadli, Magic and Polgier</sub></p>
