@@ -1,63 +1,137 @@
-# 👉 Fifth Time's a Charm
+# 🎯 Fifth Time's a Charm
 
-### Description
-Fifth Time's a Charm is a small game made in Godot 4.7.1, written in GDScript made specifically for GMTK Game Jam 2026! It's a top-down shooter, arcade survival game with wave-based enemies difficulty. Possibly could be a prototype for a roguelite or roguelike! Made in 99% by just me!
+![Godot](https://img.shields.io/badge/Godot-4.7.1-478CBF?logo=godotengine&logoColor=white)
+![GDScript](https://img.shields.io/badge/GDScript-100%25-355570?logo=godotengine&logoColor=white)
+![Jam](https://img.shields.io/badge/GMTK%20Game%20Jam-2026-FF6B6B)
+![Status](https://img.shields.io/badge/status-jam%20prototype-yellow)
 
-### Gameplay
-Survive enemy waves with chasing AI, where their amount and health grows every single time you get rid of them! Scaling fight with score system, where player has to fight multiple enemies and manage their ammo cautiously. Slightly has bullet hell vibes.
+> A fast-paced top-down arcade survival shooter, built solo in 72 hours for **GMTK Game Jam 2026**.
 
-### Featured Game Mechanics
-- Ammo System
-- Reload Mechanic
-- Knockback System
-- Wave-based Enemy Progression System
-- Weapon Cooldown
-- Bullet Instancing
-- Hit Detection
-- Damage System
-- Projectile Physics
-- Upgrade System
-- Run-Based Progression
-- Pause to Upgrade
+---
 
-### VFX
-- Camera Shake
-- Screen Shake Trauma
-- GPU Particles
-- Hit Feedback
-- Tween Animations
-- Elastic Easing
-- Sprite Flip
+## 📖 Description
 
-### Audio + SFX
-- Dynamic Audio
-- SFX Randomization
-- Pitch Variation
-- Looping Music
-- Mute Toggle
-- Audio Feedback
+**Fifth Time's a Charm** is a small game made in **Godot 4.7.1**, written entirely in **GDScript**, created specifically for the **GMTK Game Jam 2026**. It's a top-down shooter / arcade survival game featuring wave-based enemy difficulty scaling.
 
-### UI/UX
-- Custom Cursor (Crosshair)
-- Pause Menu
-- Main Menu
-- Restart System
-- Ammo UI
-- Score Display
-- Canvas Layer UI
-- Game Over Screen
+Could possibly grow to be a roguelite or roguelike one day 🤔
 
-### Code Architecture
-Due to it being my second ever project and also for a 72-hour Game Jam, code is difficult to read and manage 😔, the most important parts of the structure are:
-- Autoload Singleton
-- Signal Driven
-- Component Based
-- Character Body 2D
-- Scene Management
-- Node Groups
+Made **99% solo** - just me, random assets from Freesound, and 72 hours. 👤
 
-### Controls
-- Mouse Aim
-- WASD Movement
-- Dash Mechanic
-- Keyboard/Mouse Controls
+---
+
+## 🕹️ Gameplay
+
+Survive endless enemy waves where both **enemy count** and **enemy health** scale up every time you clear them out. Fight for a growing score while managing your ammo carefully - because reloading at the wrong moment could be your last mistake.
+
+Slight bullet hell vibes as well... ❤️‍🔥
+
+---
+
+## ⚙️ Featured Game Mechanics
+
+| Mechanic | Description |
+|---|---|
+| 🔫 Ammo System | Limited ammo forces careful shot management |
+| 🔄 Reload Mechanic | Timed reload with interruption handling |
+| 💥 Knockback System | Physics-based enemy knockback on hit |
+| 📈 Wave-Based Progression | Enemies scale in number and health per wave |
+| ⏱️ Weapon Cooldown | Rate-of-fire limiting via ammo state |
+| 🎯 Bullet Instancing | Dynamically spawned projectiles |
+| 🎯 Hit Detection | Collision-based damage registration |
+| ❤️ Damage System | Health tracking and death handling |
+| 🌀 Projectile Physics | Direction-based bullet movement |
+| ⬆️ Upgrade System | Randomized stat upgrades between waves |
+| 🔁 Run-Based Progression | Upgrades persist for the current run only |
+| ⏸️ Pause to Upgrade | Game pauses on upgrade selection |
+
+---
+
+## ✨ VFX
+
+- 📷 Camera Shake
+- 💢 Screen Shake (Trauma-based)
+- ✨ GPU Particles
+- 🎯 Hit Feedback
+- 🎬 Tween Animations
+- 🌊 Elastic Easing
+- ↔️ Sprite Flip
+
+---
+
+## 🔊 Audio + SFX
+
+- 🎵 Dynamic Audio
+- 🎲 SFX Randomization
+- 🎚️ Pitch Variation
+- 🔁 Looping Music
+- 🔇 Mute Toggle
+- 🔔 Audio Feedback
+
+---
+
+## 🖥️ UI/UX
+
+- 🎯 Custom Cursor (Crosshair)
+- ⏸️ Pause Menu
+- 🏠 Main Menu
+- 🔄 Restart System
+- 🔫 Ammo UI
+- 🏆 Score Display
+- 🖼️ Canvas Layer UI
+- 💀 Game Over Screen
+
+---
+
+## 🏗️ Code Architecture
+
+> Fair warning: this was my **second-ever project**, made under a 72-hour Game Jam deadline - so the code is... Well... 🍝
+
+Key architectural patterns used:
+
+- 🗂️ Autoload Singleton
+- 📡 Signal-Driven Communication
+- 🧩 Component-Based Design
+- 🧍 CharacterBody2D
+- 🎬 Scene Management
+- 🏷️ Node Groups
+
+---
+
+## 🎮 Controls
+
+| Action | Input |
+|---|---|
+| Aim | 🖱️ Mouse |
+| Move | ⌨️ WASD |
+| Dash | 🖱️ RMB/Ctrl/Shift/Space |
+| Shoot | 🖱️ LMB |
+| Mute Music | ⌨️ M |
+| Restart Game | ⌨️ R |
+
+---
+
+## 📥 Installation
+
+### If you want to just play the game - check out releases or itch.io page!
+- [itch.io](https://blockersiontko.itch.io/fifth-times-a-charm)
+- [Releases](https://github.com/blockersiontko/fifth_times_a_charm/releases)
+
+### Open the project:
+
+```
+git clone https://github.com/blockersiontko/fifth_times_a_charm.git
+```
+
+1. Open the project in **Godot 4.7.1**
+2. Hit **Run** ▶️
+3. Survive as long as you can!
+
+---
+
+## 📝 License
+
+🪪 MIT License
+
+---
+
+<p align="center">Made with 💙 and way too little sleep for GMTK Game Jam 2026</p>
