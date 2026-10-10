@@ -1,10 +1,11 @@
 extends Button
 
-@onready var music_player: AudioStreamPlayer = get_tree().current_scene.get_node("AudioStreamPlayer")
 var muted := false
+var master_bus := AudioServer.get_bus_index("Master")  # lub "Music", jeśli masz osobny bus
 
 func _ready():
 	pressed.connect(_on_pressed)
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func _input(event):
 	if event.is_action_pressed("mute"):
@@ -15,5 +16,5 @@ func _on_pressed():
 
 func toggle_mute():
 	muted = !muted
-	music_player.stream_paused = muted
+	AudioServer.set_bus_mute(master_bus, muted)
 	text = "🔇" if muted else "🔊"

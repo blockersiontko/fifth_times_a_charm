@@ -67,7 +67,7 @@ theme_override_font_sizes/font_size = 20
 text = "Score: 0"
 script = ExtResource("8_ya4ey")
 
-[node name="Button" type="Button" parent="CL_UI" unique_id=500792714]
+[node name="AudioToggle" type="Button" parent="CL_UI" unique_id=500792714]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
