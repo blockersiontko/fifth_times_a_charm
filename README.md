@@ -3,7 +3,7 @@
 ![Godot](https://img.shields.io/badge/Godot-4.7.1-478CBF?logo=godotengine&logoColor=white)
 ![GDScript](https://img.shields.io/badge/GDScript-100%25-355570?logo=godotengine&logoColor=white)
 ![Jam](https://img.shields.io/badge/GMTK%20Game%20Jam-2026-FF6B6B)
-![Status](https://img.shields.io/badge/status-jam%20prototype-yellow)
+![Status](https://img.shields.io/badge/status-supported-yellow)
 
 > A fast-paced top-down arcade survival shooter, built solo in 72 hours for **GMTK Game Jam 2026**.
 
