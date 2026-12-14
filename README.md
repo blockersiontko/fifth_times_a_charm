@@ -7,6 +7,32 @@
 
 > A fast-paced top-down arcade survival shooter, built solo in 72 hours for **GMTK Game Jam 2026**.
 
+## 💡 Motivation
+
+This project was created for **GMTK Game Jam 2026**, with the goal of making a fun, fast-paced arcade survival game within the 72-hour time limit.
+
+It was also an opportunity to challenge myself, experiment with **Godot**, and learn more about game development. Being only my second-ever project, I wanted to push myself beyond what I had previously accomplished.
+
+The result is **Fifth Time's a Charm** - a chaotic little survival shooter that I'd love to potentially expand into a roguelite or roguelike someday!
+
+---
+
+## 📥 Quick Start
+
+### If you want to just play the game - check out releases or itch.io page!
+- [itch.io](https://blockersiontko.itch.io/fifth-times-a-charm)
+- [Releases](https://github.com/blockersiontko/fifth_times_a_charm/releases)
+
+### Open the project:
+
+```
+git clone https://github.com/blockersiontko/fifth_times_a_charm.git
+```
+
+1. Open the project in **Godot 4.7.1**
+2. Hit **Run** ▶️
+3. Survive as long as you can!
+
 ---
 
 ## 📖 Description
@@ -97,7 +123,9 @@ Key architectural patterns used:
 
 ---
 
-## 🎮 Controls
+## 🎮 Usage
+
+The objective is simple: survive as many enemy waves as possible while achieving the highest score you can.
 
 | Action | Input |
 |---|---|
@@ -108,23 +136,7 @@ Key architectural patterns used:
 | Mute Music | ⌨️ M |
 | Restart Game | ⌨️ R |
 
----
-
-## 📥 Installation
-
-### If you want to just play the game - check out releases or itch.io page!
-- [itch.io](https://blockersiontko.itch.io/fifth-times-a-charm)
-- [Releases](https://github.com/blockersiontko/fifth_times_a_charm/releases)
-
-### Open the project:
-
-```
-git clone https://github.com/blockersiontko/fifth_times_a_charm.git
-```
-
-1. Open the project in **Godot 4.7.1**
-2. Hit **Run** ▶️
-3. Survive as long as you can!
+Each cleared wave increases the difficulty. Enemies become more numerous and gain additional health, so make every shot count!
 
 ---
 
@@ -150,6 +162,14 @@ Feel free to poke around if you're curious about the behind-the-scenes stuff! �
 | 💭 Countdown Font (SaH1Outline.ttf) | Seva |
 | 💭 Score Font (PIXY.ttf) | 2DFUNS Studio |
 | 🧸 Everything else | Me (it was hard i swear) |
+
+---
+
+**🤝 Contributing**
+
+This project is developed solo, so I'm not looking for contributors at the moment.
+
+However, feedback, suggestions, bug reports, and ideas are always welcome! Feel free to open an issue or share your thoughts.
 
 ---
 
